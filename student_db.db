@@ -1,0 +1,26 @@
+CREATE TABLE university (
+    university_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    university_name TEXT NOT NULL
+);
+
+CREATE TABLE faculty (
+    faculty_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    faculty_name TEXT NOT NULL
+);
+
+CREATE TABLE province (
+    province_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    province_name TEXT NOT NULL
+);
+
+CREATE TABLE student (
+    student_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_name TEXT NOT NULL,
+    gender TEXT,
+    stu_university_id INTEGER,
+    stu_faculty_id INTEGER,
+    stu_province_id INTEGER,
+    FOREIGN KEY (stu_university_id) REFERENCES university(university_id),
+    FOREIGN KEY (stu_faculty_id) REFERENCES faculty(faculty_id),
+    FOREIGN KEY (stu_province_id) REFERENCES province(province_id)
+);
